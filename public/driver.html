@@ -598,6 +598,27 @@
 
         <div style="padding: 20px;">
           <div class="driver-card-dark">
+
+            <!-- Driver Profile Photo / Selfie Upload -->
+            <div style="text-align: center; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border-dark);">
+              <div style="position: relative; display: inline-block; cursor: pointer;" onclick="document.getElementById('obDriverPhotoInput').click()">
+                <div id="obPhotoPreview" style="width: 84px; height: 84px; border-radius: 50%; background: var(--driver-card-light); border: 2.5px solid var(--driver-teal); display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 0 auto; box-shadow: 0 6px 18px rgba(0,0,0,0.35);">
+                  <i class="fa-solid fa-user" style="font-size: 36px; color: var(--text-muted);" id="obPhotoIcon"></i>
+                  <img id="obPhotoImage" src="" style="width: 100%; height: 100%; object-fit: cover; display: none;" />
+                </div>
+                <div style="position: absolute; bottom: 0; right: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--driver-gold); color: #000; display: flex; align-items: center; justify-content: center; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,0.4); border: 2px solid var(--driver-dark);">
+                  <i class="fa-solid fa-camera"></i>
+                </div>
+              </div>
+              <input type="file" id="obDriverPhotoInput" accept="image/*" style="display: none;" onchange="handleDriverPhotoUpload(event)" />
+              <div style="margin-top: 10px;">
+                <span style="font-size: 14px; font-weight: 800; color: #FFF; cursor: pointer;" onclick="document.getElementById('obDriverPhotoInput').click()">
+                  <i class="fa-solid fa-camera" style="color: var(--driver-gold); margin-right: 6px;"></i>Click to Add Driver Photo *
+                </span>
+                <p id="obPhotoLabel" style="font-size: 11px; color: var(--text-muted); margin-top: 3px;">Passport-size photo or clear selfie</p>
+              </div>
+            </div>
+
             <div class="zygo-input-group">
               <label class="zygo-input-label">FULL LEGAL NAME (AS PER DL) *</label>
               <input type="text" id="obDriverName" class="zygo-input" placeholder="e.g. Ramesh Kumar Verma" required />
@@ -725,13 +746,62 @@
               </select>
             </div>
 
-            <!-- Document upload dashed box matching screenshot -->
-            <div class="zygo-input-group">
-              <label class="zygo-input-label">Other Documents*</label>
-              <div style="border: 2px dashed rgba(255,255,255,0.2); border-radius: 12px; padding: 24px; text-align: center; cursor: pointer;" onclick="showToast('✅ Documents (DL, RC, Insurance) Verified.')">
-                <i class="fa-regular fa-file-lines" style="font-size: 28px; color: var(--driver-teal); margin-bottom: 8px; display: block;"></i>
-                <span style="font-size: 13px; font-weight: 700; color: #FFF;">Upload documents</span>
-                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">RC, DL, Insurance, Aadhaar</div>
+            <!-- Mandatory Document Uploads (RC, DL, Insurance) -->
+            <div style="margin-top: 14px; margin-bottom: 8px;">
+              <div style="font-size: 13px; font-weight: 800; color: #FFF; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-file-circle-check" style="color: var(--driver-teal); font-size: 16px;"></i>
+                <span>Vehicle &amp; Identity Documents *</span>
+              </div>
+
+              <!-- 1. Driving Licence Upload -->
+              <input type="file" id="obDlInput" accept="image/*,.pdf" style="display: none;" onchange="handleDocUpload(event, 'dl')" />
+              <div id="cardDlUpload" style="background: rgba(255,255,255,0.03); border: 1.5px dashed rgba(255,255,255,0.3); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: space-between;" onclick="document.getElementById('obDlInput').click()">
+                <div style="display: flex; align-items: center; gap: 14px;">
+                  <div id="iconBoxDl" style="width: 46px; height: 46px; border-radius: 12px; background: rgba(16, 102, 116, 0.2); display: flex; align-items: center; justify-content: center; color: var(--driver-teal); font-size: 22px; flex-shrink: 0;">
+                    <i class="fa-solid fa-id-card"></i>
+                  </div>
+                  <div>
+                    <div style="font-size: 14px; font-weight: 800; color: #FFF;">Driving Licence (DL) *</div>
+                    <div id="statusTextDl" style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Click here to choose DL photo or PDF</div>
+                  </div>
+                </div>
+                <div id="badgeDl" style="font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 20px; background: rgba(255,255,255,0.1); color: #FFF; white-space: nowrap;">
+                  <i class="fa-solid fa-camera" style="margin-right: 4px; color: var(--driver-gold);"></i> Choose
+                </div>
+              </div>
+
+              <!-- 2. Vehicle RC Card Upload -->
+              <input type="file" id="obRcInput" accept="image/*,.pdf" style="display: none;" onchange="handleDocUpload(event, 'rc')" />
+              <div id="cardRcUpload" style="background: rgba(255,255,255,0.03); border: 1.5px dashed rgba(255,255,255,0.3); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: space-between;" onclick="document.getElementById('obRcInput').click()">
+                <div style="display: flex; align-items: center; gap: 14px;">
+                  <div id="iconBoxRc" style="width: 46px; height: 46px; border-radius: 12px; background: rgba(255, 192, 0, 0.2); display: flex; align-items: center; justify-content: center; color: var(--driver-gold); font-size: 22px; flex-shrink: 0;">
+                    <i class="fa-solid fa-car-side"></i>
+                  </div>
+                  <div>
+                    <div style="font-size: 14px; font-weight: 800; color: #FFF;">Vehicle RC Card *</div>
+                    <div id="statusTextRc" style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Click here to choose RC photo or PDF</div>
+                  </div>
+                </div>
+                <div id="badgeRc" style="font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 20px; background: rgba(255,255,255,0.1); color: #FFF; white-space: nowrap;">
+                  <i class="fa-solid fa-camera" style="margin-right: 4px; color: var(--driver-gold);"></i> Choose
+                </div>
+              </div>
+
+              <!-- 3. Insurance / Additional Document Upload -->
+              <input type="file" id="obOtherDocInput" accept="image/*,.pdf" style="display: none;" onchange="handleDocUpload(event, 'other')" />
+              <div id="cardOtherUpload" style="background: rgba(255,255,255,0.03); border: 1.5px dashed rgba(255,255,255,0.3); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: space-between;" onclick="document.getElementById('obOtherDocInput').click()">
+                <div style="display: flex; align-items: center; gap: 14px;">
+                  <div id="iconBoxOther" style="width: 46px; height: 46px; border-radius: 12px; background: rgba(0, 210, 106, 0.2); display: flex; align-items: center; justify-content: center; color: var(--driver-green); font-size: 22px; flex-shrink: 0;">
+                    <i class="fa-solid fa-shield-halved"></i>
+                  </div>
+                  <div>
+                    <div style="font-size: 14px; font-weight: 800; color: #FFF;">Vehicle Insurance (Optional)</div>
+                    <div id="statusTextOther" style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Click to upload insurance policy</div>
+                  </div>
+                </div>
+                <div id="badgeOther" style="font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 20px; background: rgba(255,255,255,0.1); color: #FFF; white-space: nowrap;">
+                  <i class="fa-solid fa-file-circle-plus" style="margin-right: 4px;"></i> Choose
+                </div>
               </div>
             </div>
 
@@ -1642,6 +1712,91 @@
       }
     }
 
+    // Document & Driver Photo Upload States & Handlers
+    let uploadedDriverPhoto = null;
+    const uploadedDocuments = {
+      dl: null,
+      rc: null,
+      other: null
+    };
+
+    function handleDriverPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedDriverPhoto = e.target.result;
+        const img = document.getElementById('obPhotoImage');
+        const icon = document.getElementById('obPhotoIcon');
+        const label = document.getElementById('obPhotoLabel');
+        if (img && icon) {
+          img.src = uploadedDriverPhoto;
+          img.style.display = 'block';
+          icon.style.display = 'none';
+        }
+        if (label) {
+          label.innerHTML = `<span style="color: var(--driver-green); font-weight: 700;"><i class="fa-solid fa-circle-check"></i> ${file.name}</span>`;
+        }
+        showToast('✅ Profile photo selected!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleDocUpload(event, docType) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const sizeStr = (file.size / 1024).toFixed(0) + ' KB';
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedDocuments[docType] = {
+          name: file.name,
+          size: sizeStr,
+          data: e.target.result
+        };
+
+        if (docType === 'dl') {
+          const card = document.getElementById('cardDlUpload');
+          const status = document.getElementById('statusTextDl');
+          const badge = document.getElementById('badgeDl');
+          if (card) card.style.border = '1.5px solid var(--driver-green)';
+          if (status) status.innerHTML = `<span style="color: var(--driver-green); font-weight: 700;"><i class="fa-solid fa-circle-check"></i> ${file.name} (${sizeStr})</span>`;
+          if (badge) {
+            badge.style.background = 'rgba(0, 210, 106, 0.2)';
+            badge.style.color = 'var(--driver-green)';
+            badge.innerHTML = '<i class="fa-solid fa-check"></i> Selected';
+          }
+          showToast('✅ Driving Licence selected!');
+        } else if (docType === 'rc') {
+          const card = document.getElementById('cardRcUpload');
+          const status = document.getElementById('statusTextRc');
+          const badge = document.getElementById('badgeRc');
+          if (card) card.style.border = '1.5px solid var(--driver-green)';
+          if (status) status.innerHTML = `<span style="color: var(--driver-green); font-weight: 700;"><i class="fa-solid fa-circle-check"></i> ${file.name} (${sizeStr})</span>`;
+          if (badge) {
+            badge.style.background = 'rgba(0, 210, 106, 0.2)';
+            badge.style.color = 'var(--driver-green)';
+            badge.innerHTML = '<i class="fa-solid fa-check"></i> Selected';
+          }
+          showToast('✅ Vehicle RC selected!');
+        } else if (docType === 'other') {
+          const card = document.getElementById('cardOtherUpload');
+          const status = document.getElementById('statusTextOther');
+          const badge = document.getElementById('badgeOther');
+          if (card) card.style.border = '1.5px solid var(--driver-green)';
+          if (status) status.innerHTML = `<span style="color: var(--driver-green); font-weight: 700;"><i class="fa-solid fa-circle-check"></i> ${file.name} (${sizeStr})</span>`;
+          if (badge) {
+            badge.style.background = 'rgba(0, 210, 106, 0.2)';
+            badge.style.color = 'var(--driver-green)';
+            badge.innerHTML = '<i class="fa-solid fa-check"></i> Selected';
+          }
+          showToast('✅ Insurance document selected!');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
     function completeDriverOnboarding() {
       const name = document.getElementById('obDriverName').value.trim();
       const phone = document.getElementById('obDriverPhone').value.trim();
@@ -1692,7 +1847,11 @@
         plate,
         licenseExpiry: expiry,
         fuelType: fuel,
-        parcelWeight
+        parcelWeight,
+        photo: uploadedDriverPhoto,
+        dlDoc: uploadedDocuments.dl,
+        rcDoc: uploadedDocuments.rc,
+        otherDoc: uploadedDocuments.other
       });
 
       if (!res.success) {
@@ -1712,9 +1871,14 @@
       const d = window.ZygoLiveStore.driver;
       if (d) {
         document.getElementById('homeCaptainNameDisplay').innerText = d.name;
-        document.getElementById('homeAvatarCircle').innerHTML = `${d.name.charAt(0).toUpperCase()}<div class="online-indicator-dot" id="headerOnlineDot"></div>`;
+        if (d.photo) {
+          document.getElementById('homeAvatarCircle').innerHTML = `<img src="${d.photo}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" /><div class="online-indicator-dot" id="headerOnlineDot"></div>`;
+          document.getElementById('drawerAvatarInitial').innerHTML = `<img src="${d.photo}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" />`;
+        } else {
+          document.getElementById('homeAvatarCircle').innerHTML = `${d.name.charAt(0).toUpperCase()}<div class="online-indicator-dot" id="headerOnlineDot"></div>`;
+          document.getElementById('drawerAvatarInitial').innerText = d.name.charAt(0).toUpperCase();
+        }
         document.getElementById('drawerCaptainName').innerText = d.name;
-        document.getElementById('drawerAvatarInitial').innerText = d.name.charAt(0).toUpperCase();
       }
 
       document.getElementById('statsTodayEarned').innerText = `₹${window.ZygoLiveStore.driverWallet.todayEarned.toFixed(2)}`;
@@ -1935,7 +2099,11 @@
       if (d) {
         document.getElementById('profileCaptainName').innerText = d.name;
         document.getElementById('profileCaptainPhone').innerText = `+91 ${d.phone} &bull; ${d.city}`;
-        document.getElementById('profileAvatarBig').innerText = d.name.charAt(0).toUpperCase();
+        if (d.photo) {
+          document.getElementById('profileAvatarBig').innerHTML = `<img src="${d.photo}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" />`;
+        } else {
+          document.getElementById('profileAvatarBig').innerText = d.name.charAt(0).toUpperCase();
+        }
         document.getElementById('profileVehicleText').innerText = `${d.brand} ${d.model}`;
         document.getElementById('profileCategoryText').innerText = d.category;
         document.getElementById('profilePlateText').innerText = d.plate;
