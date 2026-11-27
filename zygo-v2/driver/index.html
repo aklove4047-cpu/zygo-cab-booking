@@ -13,19 +13,18 @@
 
   <style>
     :root {
-      --driver-teal: #106674;
-      --driver-teal-dark: #0B4650;
-      --driver-teal-light: #E6F3F5;
-      --driver-gold: #FFC000;
-      --driver-gold-rich: #EFAF19;
-      --driver-green: #00D26A;
-      --driver-red: #FF3B30;
-      --driver-dark: #0D131F;
-      --driver-card: #172133;
-      --driver-card-light: #22304A;
+      --driver-dark: #080C14;
+      --driver-card: #101726;
+      --driver-card-light: #182338;
+      --driver-teal: #06B6D4;
+      --driver-cyan: #00F0FF;
+      --driver-gold: #FF7A00;
+      --driver-gold-rich: #FFA100;
+      --driver-green: #10B981;
+      --driver-red: #EF4444;
       --text-white: #FFFFFF;
-      --text-muted: #8E9BAE;
-      --border-dark: rgba(255, 255, 255, 0.12);
+      --text-muted: #94A3B8;
+      --border-dark: rgba(255, 255, 255, 0.08);
       --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
@@ -55,7 +54,7 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      box-shadow: 0 0 50px rgba(0,0,0,0.5);
+      box-shadow: 0 0 50px rgba(0,0,0,0.6);
       padding-bottom: 75px;
     }
 
@@ -74,7 +73,8 @@
 
     /* Top Sub-page Header */
     .subpage-header {
-      background: #090E17;
+      background: rgba(16, 23, 38, 0.95);
+      backdrop-filter: blur(12px);
       padding: 16px 20px;
       display: flex;
       align-items: center;
@@ -89,13 +89,18 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: var(--driver-card);
+      background: var(--driver-card-light);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #fff;
       cursor: pointer;
       font-size: 16px;
+      transition: all 0.2s;
+    }
+
+    .subpage-back-btn:active {
+      transform: scale(0.92);
     }
 
     .subpage-title {
@@ -112,14 +117,16 @@
       padding: 18px;
       border: 1px solid var(--border-dark);
       margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
     }
 
     .driver-card-teal {
-      background: linear-gradient(135deg, var(--driver-teal), var(--driver-teal-dark));
+      background: linear-gradient(135deg, #0E7490, #155E75);
       border-radius: 20px;
       padding: 20px;
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      box-shadow: 0 10px 25px rgba(6, 182, 212, 0.2);
       margin-bottom: 16px;
     }
 
@@ -134,12 +141,13 @@
       color: var(--text-muted);
       margin-bottom: 6px;
       display: block;
+      letter-spacing: 0.3px;
     }
 
     .zygo-input {
       width: 100%;
       padding: 14px 16px;
-      background: #090E17;
+      background: #0D1524;
       border: 1.5px solid var(--border-dark);
       border-radius: 12px;
       font-size: 15px;
@@ -150,13 +158,14 @@
 
     .zygo-input:focus {
       border-color: var(--driver-teal);
-      background: #111827;
+      background: #111D33;
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
     }
 
     .btn-teal {
       width: 100%;
       padding: 16px;
-      background: var(--driver-teal);
+      background: linear-gradient(135deg, var(--driver-teal), #0284C7);
       color: #fff;
       border: none;
       border-radius: 14px;
@@ -167,14 +176,19 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      box-shadow: 0 10px 25px rgba(16, 102, 116, 0.4);
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.35);
+      transition: all 0.2s;
+    }
+
+    .btn-teal:active {
+      transform: scale(0.98);
     }
 
     .btn-gold {
       width: 100%;
       padding: 16px;
       background: linear-gradient(135deg, var(--driver-gold), var(--driver-gold-rich));
-      color: #000;
+      color: #FFFFFF;
       border: none;
       border-radius: 14px;
       font-size: 16px;
@@ -184,17 +198,25 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      box-shadow: 0 10px 25px rgba(255, 192, 0, 0.35);
+      box-shadow: 0 8px 24px rgba(255, 122, 0, 0.35);
+      transition: all 0.2s;
+    }
+
+    .btn-gold:active {
+      transform: scale(0.98);
     }
 
     /* Driver Home Top Bar */
     .driver-header {
-      background: #090E17;
+      background: rgba(8, 12, 20, 0.95);
+      backdrop-filter: blur(12px);
       padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--border-dark);
+      position: sticky;
+      top: 0;
       z-index: 1000;
     }
 
@@ -210,6 +232,11 @@
       cursor: pointer;
       font-size: 18px;
       border: 1px solid var(--border-dark);
+      transition: all 0.2s;
+    }
+
+    .hamburger-btn:active {
+      transform: scale(0.92);
     }
 
     .driver-profile-info {
@@ -229,9 +256,10 @@
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      color: var(--driver-gold);
+      color: var(--driver-gold-rich);
       font-size: 18px;
       position: relative;
+      box-shadow: 0 0 14px rgba(255, 122, 0, 0.25);
     }
 
     .online-indicator-dot {
@@ -242,11 +270,12 @@
       height: 12px;
       border-radius: 50%;
       background: var(--driver-green);
-      border: 2px solid #090E17;
+      border: 2px solid #080C14;
+      box-shadow: 0 0 8px var(--driver-green);
     }
 
     .duty-switch-btn {
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 900;
@@ -259,21 +288,23 @@
     }
 
     .duty-switch-btn.online {
-      background: rgba(0, 210, 106, 0.2);
+      background: rgba(16, 185, 129, 0.15);
       color: var(--driver-green);
       border: 1.5px solid var(--driver-green);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
     }
 
     .duty-switch-btn.offline {
-      background: rgba(255, 59, 48, 0.2);
+      background: rgba(239, 68, 68, 0.15);
       color: var(--driver-red);
       border: 1.5px solid var(--driver-red);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.25);
     }
 
     /* Shift Metric Strip */
     .driver-stats-strip {
-      background: #111827;
-      padding: 12px 18px;
+      background: #0E1524;
+      padding: 14px 18px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
@@ -286,177 +317,70 @@
       color: var(--text-muted);
       font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .stat-value {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 900;
       color: #fff;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     /* Map View */
     #driverMap {
       width: 100%;
-      height: calc(100vh - 210px);
-      z-index: 10;
+      height: 380px;
+      z-index: 1;
     }
 
-    /* Incoming Ride Modal */
-    .incoming-ride-modal {
-      position: fixed;
-      bottom: 80px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 92%;
-      max-width: 420px;
-      background: #172133;
-      border: 2px solid var(--driver-gold);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
-      z-index: 2500;
-      display: none;
-      animation: popIn 0.3s ease-out;
-    }
-
-    @keyframes popIn {
-      from { transform: translate(-50%, 20px) scale(0.95); opacity: 0; }
-      to { transform: translate(-50%, 0) scale(1); opacity: 1; }
-    }
-
-    .dispatch-timer-bar {
-      height: 6px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 4px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .dispatch-timer-fill {
-      height: 100%;
-      background: var(--driver-gold);
-      width: 100%;
-      transition: width 1s linear;
-    }
-
-    /* Three Lines Drawer (1:1 with user's uploaded image) */
-    .driver-drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(4px);
-      z-index: 3000;
-      display: none;
-    }
-
-    .driver-side-drawer {
-      position: fixed;
-      top: 0;
-      left: -320px;
-      width: 300px;
-      height: 100vh;
-      background: #106674;
-      z-index: 3100;
-      overflow-y: auto;
-      transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 10px 0 40px rgba(0,0,0,0.6);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .driver-side-drawer.open {
-      left: 0;
-    }
-
-    .drawer-profile-header {
-      padding: 30px 20px 20px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      position: relative;
-    }
-
-    .drawer-menu-list {
-      padding: 10px 0;
-      flex: 1;
-    }
-
-    .drawer-menu-item {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 22px;
-      color: #E2E8F0;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.15s;
-    }
-
-    .drawer-menu-item:active {
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .drawer-menu-item i {
-      width: 22px;
-      font-size: 18px;
-      text-align: center;
-      color: #FFF;
-    }
-
-    /* Bottom Nav (4-Tabs matching image) */
+    /* Navigation Dock / Bottom Bar for Hero Driver */
     .driver-bottom-nav {
       position: fixed;
       bottom: 0;
       width: 100%;
       max-width: 440px;
-      background: #106674;
-      border-top: 1px solid rgba(255,255,255,0.1);
+      background: rgba(16, 23, 38, 0.98);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-dark);
       padding: 10px 16px 14px;
       display: flex;
       justify-content: space-around;
       align-items: center;
       z-index: 1000;
-      box-shadow: 0 -10px 30px rgba(0,0,0,0.3);
     }
 
-    .driver-tab-item {
+    .driver-nav-tab {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      color: rgba(255, 255, 255, 0.7);
+      color: var(--text-muted);
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
       transition: all 0.2s;
     }
 
-    .driver-tab-item.active {
-      color: #FFF;
+    .driver-nav-tab.active {
+      color: var(--driver-gold-rich);
+      font-weight: 800;
     }
 
-    .driver-tab-item i {
-      font-size: 20px;
-    }
-
-    /* Toast Indicator */
+    /* Toast */
     .zygo-toast {
       position: fixed;
       bottom: 85px;
       left: 50%;
       transform: translateX(-50%);
-      background: #090E17;
+      background: #111D33;
       color: #fff;
       padding: 12px 20px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
       box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      z-index: 4000;
+      z-index: 2000;
       display: none;
       align-items: center;
       gap: 10px;
