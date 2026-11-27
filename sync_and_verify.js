@@ -84,6 +84,10 @@ let drvHtml = fs.readFileSync('zygo-v2/driver/index.html', 'utf8');
 drvHtml = drvHtml.replace(/\.\.\/shared\//g, 'shared/').replace(/\.\.\/assets\//g, 'assets/');
 
 fs.writeFileSync('public/driver.html', drvHtml, 'utf8');
+if (!fs.existsSync('public/driver')) fs.mkdirSync('public/driver', { recursive: true });
+fs.writeFileSync('public/driver/index.html', drvHtml, 'utf8');
+if (!fs.existsSync('zygo-website/driver')) fs.mkdirSync('zygo-website/driver', { recursive: true });
+fs.writeFileSync('zygo-website/driver/index.html', drvHtml, 'utf8');
 fs.writeFileSync('zygo-website/driver.html', drvHtml, 'utf8');
 fs.writeFileSync('android-apps/zygo-driver-app/app/src/main/assets/www/driver.html', drvHtml, 'utf8');
 console.log('Driver HTML written to public, website, and driver APK assets.');
@@ -93,6 +97,10 @@ if (fs.existsSync('zygo-v2/admin/index.html')) {
   let admHtml = fs.readFileSync('zygo-v2/admin/index.html', 'utf8');
   admHtml = admHtml.replace(/\.\.\/shared\//g, 'shared/').replace(/\.\.\/assets\//g, 'assets/');
   fs.writeFileSync('public/admin.html', admHtml, 'utf8');
+  if (!fs.existsSync('public/admin')) fs.mkdirSync('public/admin', { recursive: true });
+  fs.writeFileSync('public/admin/index.html', admHtml, 'utf8');
+  if (!fs.existsSync('zygo-website/admin')) fs.mkdirSync('zygo-website/admin', { recursive: true });
+  fs.writeFileSync('zygo-website/admin/index.html', admHtml, 'utf8');
   fs.writeFileSync('zygo-website/admin.html', admHtml, 'utf8');
   console.log('Admin Console HTML written to public and website.');
 }
