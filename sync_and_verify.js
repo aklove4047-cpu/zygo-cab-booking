@@ -88,6 +88,15 @@ fs.writeFileSync('zygo-website/driver.html', drvHtml, 'utf8');
 fs.writeFileSync('android-apps/zygo-driver-app/app/src/main/assets/www/driver.html', drvHtml, 'utf8');
 console.log('Driver HTML written to public, website, and driver APK assets.');
 
+// 3b. Process Admin Console (admin.html)
+if (fs.existsSync('zygo-v2/admin/index.html')) {
+  let admHtml = fs.readFileSync('zygo-v2/admin/index.html', 'utf8');
+  admHtml = admHtml.replace(/\.\.\/shared\//g, 'shared/').replace(/\.\.\/assets\//g, 'assets/');
+  fs.writeFileSync('public/admin.html', admHtml, 'utf8');
+  fs.writeFileSync('zygo-website/admin.html', admHtml, 'utf8');
+  console.log('Admin Console HTML written to public and website.');
+}
+
 // 4. Copy Service Images and Legal Pages to all destinations
 const staticDestinations = [
   'zygo-website',
