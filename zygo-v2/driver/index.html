@@ -387,6 +387,135 @@
       gap: 10px;
       border: 1px solid var(--driver-gold);
     }
+  
+    /* Incoming Ride Modal */
+    .incoming-ride-modal {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 420px;
+      background: #101726;
+      border: 2px solid var(--driver-gold);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+      z-index: 2500;
+      display: none;
+      animation: popIn 0.3s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: translate(-50%, 20px) scale(0.95); opacity: 0; }
+      to { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+
+    .dispatch-timer-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .dispatch-timer-fill {
+      height: 100%;
+      background: var(--driver-gold);
+      width: 100%;
+      transition: width 1s linear;
+    }
+
+    /* Three Lines Drawer */
+    .driver-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 3000;
+      display: none;
+    }
+
+    .driver-side-drawer {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: 300px;
+      height: 100vh;
+      background: #080C14;
+      z-index: 3100;
+      overflow-y: auto;
+      transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 10px 0 40px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .driver-side-drawer.open {
+      left: 0;
+    }
+
+    .drawer-profile-header {
+      padding: 30px 20px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      background: #101726;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .drawer-menu-list {
+      padding: 10px 0;
+      flex: 1;
+    }
+
+    .drawer-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 22px;
+      color: #E2E8F0;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .drawer-menu-item:active, .drawer-menu-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFF;
+    }
+
+    .drawer-menu-item i {
+      width: 22px;
+      font-size: 18px;
+      text-align: center;
+      color: var(--driver-gold);
+    }
+
+    .driver-tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .driver-tab-item.active {
+      color: var(--driver-gold-rich);
+    }
+
+    .driver-tab-item i {
+      font-size: 20px;
+    }
+
   </style>
 </head>
 <body>
@@ -1955,9 +2084,7 @@
       showToast('✅ OTP Verified! Trip Started. Drive safely.');
     }
 
-    function finishTripAndCollectFare() {
-      ctFare() {
-      const fare = activeIncomingTrip ? activeIncomingTrip.fare : 240;
+    function finishTripAndColle            const fare = activeIncomingTrip ? activeIncomingTrip.fare : 240;
       window.ZygoLiveStore.driverCompleteRide(fare, 'Aman Verma', 'Vijay Nagar Square', 'Palasia Square');
 
       if (window.ZygoSoundEngine) window.ZygoSoundEngine.playSuccessSound();
