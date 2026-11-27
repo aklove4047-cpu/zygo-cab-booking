@@ -585,6 +585,12 @@
             <span style="font-size: 13px; color: var(--text-muted);">Already registered?</span>
             <span style="font-size: 13px; font-weight: 800; color: var(--driver-gold); cursor: pointer; margin-left: 6px;" onclick="showDriverLoginModal()">Login Here</span>
           </div>
+          <div style="text-align: center; margin-top: 14px;">
+            <button type="button" class="btn-outline-gold" style="width: 100%; padding: 12px; font-size: 13px; border-radius: 12px;" onclick="quickDemoLogin()">
+              <i class="fa-solid fa-bolt" style="margin-right: 6px;"></i>
+              <span>Instant Demo Login (Captain Rajesh)</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -633,6 +639,10 @@
             <button type="submit" class="btn-teal" style="margin-top: 4px;">
               <span>Login as ZYGO HERO Partner</span>
               <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button type="button" class="btn-outline-gold" style="margin-top: 10px; width: 100%; padding: 10px; font-size: 12px; border-radius: 10px;" onclick="quickDemoLogin()">
+              <i class="fa-solid fa-bolt" style="margin-right: 6px;"></i>
+              <span>One-Click Instant Demo Login</span>
             </button>
           </form>
         </div>
@@ -937,7 +947,7 @@
     </div>
 
     <!-- ================= INCOMING RIDE DISPATCH MODAL WITH ADVANCED RINGING ================= -->
-    <div id="incomingRideModal" class="incoming-ride-modal">
+    <div id="incomingRideModal" class="incoming-ride-modal" style="display: none;">
       <div class="dispatch-timer-bar">
         <div class="dispatch-timer-fill" id="dispatchTimerFill"></div>
       </div>
@@ -1508,7 +1518,7 @@
     </div>
 
     <!-- ================= THREE LINES DRAWER (1:1 with media_1794565328164_f37661d2.jpg) ================= -->
-    <div class="driver-drawer-backdrop" id="driverDrawerBackdrop" onclick="closeDriverDrawer()"></div>
+    <div class="driver-drawer-backdrop" id="driverDrawerBackdrop" style="display: none;" onclick="closeDriverDrawer()"></div>
     <div class="driver-side-drawer" id="driverSideDrawer">
       <div class="drawer-profile-header">
         <div class="driver-avatar-circle" style="width: 48px; height: 48px; border-color: #FFF; color: #FFF; background: var(--driver-teal-dark);" id="drawerAvatarInitial">
@@ -1941,10 +1951,30 @@
       setTimeout(setupLeafletMap, 150);
     }
 
+    function quickDemoLogin() {
+      try {
+        const phone = '9876543211';
+        const pass = 'password123';
+        if (document.getElementById('modalDriverPhone')) document.getElementById('modalDriverPhone').value = phone;
+        if (document.getElementById('modalDriverPassword')) document.getElementById('modalDriverPassword').value = pass;
+        const res = window.ZygoLiveStore.loginDriver(phone, pass);
+        closeDriverLoginModal();
+        showToast('⚡ Welcome, Captain Rajesh!');
+        ZygoRouter.navigate('view-driver-home');
+      } catch (err) {
+        console.error('quickDemoLogin error:', err);
+      }
+    }
+
     function setupLeafletMap() {
-      if (leafletMap) return;
-      const mapContainer = document.getElementById('driverMap');
-      if (!mapContainer) return;
+      try {
+        if (typeof L === 'undefined') return;
+        if (leafletMap) {
+          leafletMap.invalidateSize();
+          return;
+        }
+        const mapContainer = document.getElementById('driverMap');
+        if (!mapContainer) return;
 
       const indoreLat = 22.7533;
       const indoreLng = 75.8937;
@@ -1970,6 +2000,9 @@
           leafletMap.setView([lat, lng], 15);
           captainMarker.setLatLng([lat, lng]);
         }, null, { enableHighAccuracy: true });
+      }
+      } catch (err) {
+        console.warn('Leaflet map error:', err);
       }
     }
 
@@ -2084,7 +2117,8 @@
       showToast('✅ OTP Verified! Trip Started. Drive safely.');
     }
 
-    function finishTripAndColle            const fare = activeIncomingTrip ? activeIncomingTrip.fare : 240;
+    function finishTripAndCollectFare() {
+      const fare = activeIncomingTrip ? activeIncomingTrip.fare : 240;
       window.ZygoLiveStore.driverCompleteRide(fare, 'Aman Verma', 'Vijay Nagar Square', 'Palasia Square');
 
       if (window.ZygoSoundEngine) window.ZygoSoundEngine.playSuccessSound();
